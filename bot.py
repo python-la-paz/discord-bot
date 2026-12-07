@@ -8,6 +8,7 @@ from discord import app_commands
 from discord.ext import commands
 from dotenv import load_dotenv
 from health import start_health_server
+
 # --------------------------------------------------
 # CONFIGURACIÓN
 # --------------------------------------------------
@@ -203,13 +204,13 @@ class VerificationModal(discord.ui.Modal):
 
         if result == "conference":
             message = (
-                "¡Código válido! Ya tienes el rol de participante "
+                "¡Código válido! Ya tienes el rol de pyticipante "
                 "de PyDay La Paz 2026."
             )
         else:
             message = (
-                "¡Código válido! Ya tienes los roles de participante "
-                "y tallerista de PyDay La Paz 2026."
+                "¡Código válido! Ya tienes los roles de pyticipante "
+                "y pytaller de PyDay La Paz 2026."
             )
 
         await interaction.followup.send(message, ephemeral=True)
