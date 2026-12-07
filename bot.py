@@ -328,4 +328,10 @@ async def on_ready():
 # EJECUCIÓN
 # --------------------------------------------------
 
-bot.run(TOKEN)
+if __name__ == "__main__":
+    health_server = start_health_server(bot)
+
+    try:
+        bot.run(TOKEN)
+    finally:
+        health_server.shutdown()
