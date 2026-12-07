@@ -28,7 +28,7 @@ jobs:
       deployment_repository: ${{ vars.ARGOCD_REPOSITORY }}
       deployment_ref: ${{ vars.ARGOCD_REF || 'main' }}
       image_repository_path: ${{ vars.ARGOCD_IMAGE_REPOSITORY_PATH || '.bot-discord-pyday.image.repository' }}
-      image_tag_path: ${{ vars.ARGOCD_IMAGE_TAG_PATH || 'bot-discord-pyday.image.tag' }}
+      image_tag_path: ${{ vars.ARGOCD_IMAGE_TAG_PATH || '.bot-discord-pyday.image.tag' }}
       argocd_values_file: ${{ vars.ARGOCD_VALUES_FILE }}
     secrets:
       token: ${{ secrets.ARGOCD_GH_TOKEN }}
