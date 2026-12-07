@@ -60,6 +60,9 @@ jobs:
           IMAGE_REPOSITORY_PATH: ${{ inputs.image_repository_path }}
           IMAGE_TAG_PATH: ${{ inputs.image_tag_path }}
         run: |
+          while [[ "$VALUES_FILE" == *$'\r' || "$VALUES_FILE" == *$'\n' ]]; do
+            VALUES_FILE="${VALUES_FILE%?}"
+          done
           yq -i 'eval(strenv(IMAGE_REPOSITORY_PATH)) = strenv(IMAGE_REPOSITORY) | eval(strenv(IMAGE_TAG_PATH)) = strenv(IMAGE_TAG)' "deployment-config/$VALUES_FILE"
 
           git -C deployment-config config user.email "github-actions[bot]@users.noreply.github.com"
@@ -68,6 +71,6 @@ jobs:
           if git -C deployment-config diff --cached --quiet; then
             echo "Image values are already up to date."
           else
-            git -C deployment-config commit -m "Deploy dev image $IMAGE_TAG"
+            git -C deployment-config commit -m "Deploy production image $IMAGE_TAG"
             git -C deployment-config push
           fi

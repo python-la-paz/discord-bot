@@ -4,3 +4,9 @@
 .venv
 __pycache__
 *.py[cod]
+.github
+.dockerignore
+.env.example
+.gitignore
+.vscode
+LICENSE
